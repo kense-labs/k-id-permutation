@@ -1,6 +1,6 @@
 namespace id_permutation;
 import std;
-import .internal.core;
+import .internal.id_permutation_core;
 
 struct PermBuf {
     len:   i64     = 0,
@@ -20,7 +20,7 @@ fn shuffle_items(buf: PermBuf&, n: i64, seed: u64) -> i64 {
     var st = seed;
     var i = n - 1;
     while i > 0 {
-        let rnd = core::splitmix64(st);
+        let rnd = id_permutation_core::splitmix64(st);
         let j = (rnd % ((i + 1) as u64)) as i64;
         let tmp = buf.items[i];
         buf.items[i] = buf.items[j];
@@ -31,5 +31,5 @@ fn shuffle_items(buf: PermBuf&, n: i64, seed: u64) -> i64 {
 }
 
 fn is_valid_permutation(before: PermBuf&, after: PermBuf&, n: i64) -> bool {
-    return core::same_multiset(before.items, after.items, n);
+    return id_permutation_core::same_multiset(before.items, after.items, n);
 }

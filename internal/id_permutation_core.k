@@ -1,4 +1,4 @@
-namespace core;
+namespace id_permutation_core;
 import std;
 
 fn splitmix64(state: u64&) -> u64 {
