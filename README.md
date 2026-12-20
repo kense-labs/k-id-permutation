@@ -1,6 +1,6 @@
 # k-id-permutation
 
-K0197 · 无偏洗牌 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0197 · 无偏洗牌 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 确定性无偏 Fisher-Yates 洗牌器，基于 SplitMix64 伪随机源原地置换序列，严格保持多重集合元素守恒与种子可复现。
 
@@ -11,7 +11,7 @@ K0197 · 无偏洗牌 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import id_permutation;`：
 
 ```sh
-k add kense-labs/k-id-permutation --version "^0.1.0"
+k add kense-labs/k-id-permutation --version "^0.1.1"
 k lock
 k audit
 ```
