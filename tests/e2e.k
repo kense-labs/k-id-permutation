@@ -19,5 +19,13 @@ fn main() {
     // 03: empty permutation n=0 succeeds cleanly
     var empty = id_permutation::PermBuf { .. };
     assert(id_permutation::shuffle_items(empty, 0, 99) == 0 && empty.len == 0);
+
+    // 04: fill_identity, is_identity, reverse_items, next_permutation
+    var p = id_permutation::PermBuf { .. };
+    assert(id_permutation::fill_identity(p, 3) == 0 && id_permutation::is_identity(p, 3));
+    assert(id_permutation::next_permutation(p, 3) && p.items[0] == 0 && p.items[1] == 2 && p.items[2] == 1);
+    assert(id_permutation::reverse_items(p, 3) == 0 && p.items[0] == 1 && p.items[1] == 2 && p.items[2] == 0);
+    assert(id_permutation::fill_identity(p, 3) == 0 && id_permutation::reverse_items(p, 3) == 0);
+    assert(!id_permutation::next_permutation(p, 3));
     print("E2E OK");
 }

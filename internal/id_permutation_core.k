@@ -9,13 +9,16 @@ inline fn splitmix64(state: u64&) -> u64 {
     return z ^ (z >> 31);
 }
 
-inline fn same_multiset(a: i64[32], b: i64[32], n: i64) -> bool {
-    var used: bool[32] = [false; 32];
-    for i in n {
+inline fn same_multiset(a: const i64[32]&, b: const i64[32]&, n: i64) -> bool {
+    if n < 0 || n > 32 { return false; }
+    var used: u64 = 0;
+    for i in 0..n {
+        let ai = a[i];
         var matched = false;
-        for j in n {
-            if !used[j] && b[j] == a[i] {
-                used[j] = true;
+        for j in 0..n {
+            let bit: u64 = (1 as u64) << (j as u64);
+            if (used & bit) == 0 && b[j] == ai {
+                used |= bit;
                 matched = true;
                 break;
             }

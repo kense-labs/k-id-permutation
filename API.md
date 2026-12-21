@@ -3,8 +3,13 @@
 建议导入名为 `id_permutation`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-shuffle_items(input, options) -> Result
-permutation_diagnostic(error) -> Diagnostic
+shuffle_items(buf: PermBuf&, n: i64, seed: u64) -> i64
+is_valid_permutation(before: PermBuf&, after: PermBuf&, n: i64) -> bool
+fill_identity(buf: PermBuf&, n: i64) -> i64
+is_identity(buf: PermBuf&, n: i64) -> bool
+reverse_items(buf: PermBuf&, n: i64) -> i64
+next_permutation(buf: PermBuf&, n: i64) -> bool
+permutation_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
