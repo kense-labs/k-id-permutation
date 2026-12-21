@@ -7,12 +7,12 @@ struct PermBuf {
     items: i64[32] = [0; 32],
 }
 
-fn permutation_diagnostic(rc: i64) -> const u8[:] {
+inline fn permutation_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "permutation length out of 0..32";
 }
 
-fn shuffle_items(buf: PermBuf&, n: i64, seed: u64) -> i64 {
+inline fn shuffle_items(buf: PermBuf&, n: i64, seed: u64) -> i64 {
     if n < 0 || n > 32 {
         return 1;
     }
@@ -30,6 +30,6 @@ fn shuffle_items(buf: PermBuf&, n: i64, seed: u64) -> i64 {
     return 0;
 }
 
-fn is_valid_permutation(before: PermBuf&, after: PermBuf&, n: i64) -> bool {
+inline fn is_valid_permutation(before: PermBuf&, after: PermBuf&, n: i64) -> bool {
     return id_permutation_core::same_multiset(before.items, after.items, n);
 }
